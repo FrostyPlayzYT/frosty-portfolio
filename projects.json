@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Frosty Leveling Bot",
+    "short": "XP & leveling system for Discord servers.",
+    "details": "Custom leveling system with roles, leaderboard, and JSON storage.",
+    "link": "#"
+  },
+  {
+    "title": "Ticket System",
+    "short": "Clean ticket system with logs and support threads.",
+    "details": "Creates private support channels, logs transcripts, and supports staff roles.",
+    "link": "#"
+  }
+]

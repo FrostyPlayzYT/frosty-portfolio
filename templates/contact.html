@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card large">
+  <h2>Contact Me</h2>
+
+  {% if message %}
+    <p class="notice">{{ message }}</p>
+  {% endif %}
+
+  <div class="contact-grid">
+    <div class="contact-left">
+      <p class="lead">Prefer Discord? Click to copy my username or join the server.</p>
+      <div class="discord-card">
+        <div>
+          <strong>{{ discord_user }}</strong>
+          <p class="muted">I usually respond on Discord — fastest way to reach me.</p>
+        </div>
+        <div class="contact-buttons">
+          <button class="btn" onclick="copyDiscord('{{ discord_user }}')">Copy username</button>
+          <a class="btn ghost" href="{{ discord_invite if discord_invite != 'YOUR_DISCORD_INVITE' else '#' }}" target="_blank" onclick="openInvite(event, '{{ discord_invite }}')">Join server</a>
+        </div>
+      </div>
+      <p class="muted small">If you still prefer email, add it to the message form below (optional).</p>
+    </div>
+
+    <div class="contact-right">
+      <form method="post" action="/contact">
+        <label>Name</label>
+        <input name="name" placeholder="Your name">
+        <label>Email (optional)</label>
+        <input name="email" placeholder="you@example.com">
+        <label>Message</label>
+        <textarea name="message" rows="6" placeholder="How can I help?"></textarea>
+        <div style="margin-top:12px;"><button class="btn" type="submit">Send</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
